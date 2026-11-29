@@ -1202,11 +1202,14 @@ button.continue-card:hover {
 .skill-detail h3 {
   position: relative;
   z-index: 1;
-  margin: 17px 0 10px;
-  font-family: var(--display);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
+  margin: 17px 0 11px;
+  color: var(--emerald-bright);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .045em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .skill-tags {
@@ -1221,14 +1224,14 @@ button.continue-card:hover {
 }
 
 .skill-tags li {
-  padding: 4px 7px;
-  border: 1px solid rgba(173, 137, 227, .32);
+  padding: 6px 9px;
+  border: 1px solid rgba(173, 137, 227, .58);
   border-radius: 3px;
-  background: rgba(112, 71, 168, .17);
-  color: #e8def5;
-  font-size: 9px;
+  background: rgba(112, 71, 168, .3);
+  color: #fff;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .awards-section {
@@ -1344,27 +1347,13 @@ button.continue-card:hover {
 
 .activity-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px 22px;
+  grid-template-columns: 1fr;
+  gap: 9px;
 }
 
-.activity-list span {
-  position: relative;
-  padding-left: 13px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.activity-list span::before {
-  position: absolute;
-  top: .55em;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--emerald-bright);
-  content: '';
+.activity-row {
+  min-height: 68px;
+  padding: 10px 13px;
 }
 
 .journey-section {
@@ -2216,7 +2205,7 @@ button.continue-card:hover {
 
   .skill-detail h3 {
     margin-top: 14px;
-    font-size: 14px;
+    font-size: 11px;
   }
 
   .mission-timeline {

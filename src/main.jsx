@@ -154,9 +154,9 @@ const achievements = [
 ];
 
 const coCurricularActivities = [
-  'Google Student Ambassador · 2026',
-  'President · Maths Club, PMC Tech',
-  'National Entrepreneurship Challenge · IIT Bombay, 2024',
+  { mark: '01', title: 'Google Student Ambassador', detail: '2026' },
+  { mark: '02', title: 'President', detail: 'Maths Club, PMC Tech' },
+  { mark: '03', title: 'National Entrepreneurship Challenge', detail: 'IIT Bombay · 2024' },
 ];
 
 const skills = [
@@ -688,7 +688,18 @@ function App() {
               <h3>Beyond the classroom</h3>
             </div>
             <div className="activity-list">
-              {coCurricularActivities.map((activity) => <span key={activity}>{activity}</span>)}
+              {coCurricularActivities.map((activity) => (
+                <article className="award-row activity-row" key={activity.mark}>
+                  <span className="milestone-marker" aria-hidden="true">{activity.mark}</span>
+                  <div className="award-copy">
+                    <div className="award-title-line">
+                      <h3>{activity.title}</h3>
+                      <span className="achievement-stamp">ACTIVITY</span>
+                    </div>
+                    <p>{activity.detail}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

@@ -573,21 +573,25 @@ function App() {
               <div><strong>07.85</strong><span>CGPA out of 10</span></div>
             </div>
           </div>
-          <div className="education-row reveal" id="education">
-            <span className="section-eyebrow">EDUCATION</span>
-            <div className="education-records">
-              <article className="education-record">
-                <strong>B.E. Electronics & Communication Engineering</strong>
-                <span>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</span>
-                <span className="education-date">2023 — 2027 · EXPECTED</span>
-              </article>
-              <article className="education-record">
-                <span className="education-kind">PROFESSIONAL TRAINING</span>
-                <strong>Graduate Trainee (GTE)</strong>
-                <span>Bajaj Engineering Skill Training · PES University, Bangalore</span>
-                <span>Field: E-Mobility</span>
-              </article>
-            </div>
+        </section>
+
+        <section className="content-section education-section" id="education">
+          <div className="section-intro reveal">
+            <p className="section-eyebrow">EDUCATION & PROFESSIONAL TRAINING</p>
+            <h2>Education</h2>
+          </div>
+          <div className="education-records">
+            <article className="education-record reveal">
+              <strong>B.E. Electronics & Communication Engineering</strong>
+              <span>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</span>
+              <span className="education-date">2023 — 2027 · EXPECTED</span>
+            </article>
+            <article className="education-record reveal">
+              <span className="education-kind">PROFESSIONAL TRAINING</span>
+              <strong>Graduate Trainee (GTE)</strong>
+              <span>Bajaj Engineering Skill Training · PES University, Bangalore</span>
+              <span>Field: E-Mobility</span>
+            </article>
           </div>
         </section>
 
@@ -603,9 +607,9 @@ function App() {
                 aria-label={`View project details: ${project.shortTitle}`}
                 style={{ '--card-index': index }}
               >
+                <span className="poster-topline"><span>PROJECT · {project.n}</span><span>{project.ongoing ? 'ONGOING' : 'COMPLETED'}</span></span>
                 <ProjectVisual type={project.visual} title={project.title} />
                 <span className="card-open"><Icon name="play" /></span>
-                <span className="poster-topline"><span>PROJECT · {project.n}</span><span>{project.ongoing ? 'ONGOING' : 'COMPLETED'}</span></span>
                 <span className="card-caption">
                   <span className="card-category">{project.category}</span>
                   <strong>{project.shortTitle}</strong>

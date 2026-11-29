@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -11,31 +11,62 @@ const profile = {
   linkedin: 'https://www.linkedin.com/in/bhuvanesh-s-5b6689296',
 };
 
+const audienceProfiles = [
+  {
+    id: 'recruiter',
+    name: 'Recruiter',
+    mark: 'R',
+    color: 'red',
+    message: 'An Electronics & Communication Engineering student with hands-on experience across embedded systems, quality control, and AI/ML.',
+  },
+  {
+    id: 'technical',
+    name: 'Technical Team',
+    mark: 'T',
+    color: 'blue',
+    message: 'Exploring embedded systems, IoT, VLSI, and AI/ML through sensor-led builds, RTL design, and applied prototypes.',
+  },
+  {
+    id: 'collaborator',
+    name: 'Collaborator',
+    mark: 'C',
+    color: 'gold',
+    message: 'Interested in practical engineering, thoughtful experimentation, and collaborations that bring hardware and software together.',
+  },
+];
+
 const projects = [
   {
     n: '01',
     title: 'Multiplier-Less 2-D DCT Architecture',
+    shortTitle: 'Multiplier-Less 2-D DCT Architecture Using CSD Encoding',
     category: 'VLSI · RTL DESIGN',
     date: 'Jul 2026 — Present',
     description: 'A multiplier-less 2-D Discrete Cosine Transform architecture using CSD encoding to reduce hardware complexity and computational cost.',
+    implementation: 'CSD encoding is used in the 2-D DCT architecture to reduce hardware complexity and computational cost.',
     tech: ['Verilog HDL', 'FPGA / RTL', 'CSD Encoding'],
     visual: 'dct',
+    ongoing: true,
   },
   {
     n: '02',
     title: 'AI-Based Employee Wellness Platform',
+    shortTitle: 'AI-Based Employee Wellness Management Platform',
     category: 'AI · NLP',
-    date: 'Aug 2026 — Present',
+    date: 'Aug 2026',
     description: 'An AI-based platform exploring emotion analysis and personalized wellness recommendations with NLP and transformer models.',
+    implementation: 'Explores emotion analysis and personalized wellness recommendations with NLP and transformer models.',
     tech: ['Python', 'BERT / DistilBERT', 'NLP', 'Machine Learning'],
     visual: 'wellness',
   },
   {
     n: '03',
     title: 'AquaVolt — Telemetry & Monitoring',
+    shortTitle: 'AquaVolt IoT-Based Telemetry & Monitoring System',
     category: 'EMBEDDED · IoT',
     date: 'Feb 2026',
     description: 'An IoT system for real-time water and energy monitoring using sensor inputs and cloud dashboards for telemetry and usage awareness.',
+    implementation: 'Uses sensor inputs and cloud dashboards for real-time water and energy telemetry and usage awareness.',
     tech: ['ESP32', 'ACS712', 'YF-S201', 'SEN18', 'DHT11', 'Blynk', 'ThingSpeak'],
     visual: 'aquavolt',
     featured: true,
@@ -43,27 +74,33 @@ const projects = [
   {
     n: '04',
     title: 'AI-Based Disease Detection Using CNN',
+    shortTitle: 'Brain Tumor Detection using CNN',
     category: 'AI · COMPUTER VISION',
     date: 'Oct 2025',
     description: 'A CNN-based medical image classification project covering brain tumor and bone fracture detection, with model validation.',
+    implementation: 'Applies CNN-based medical image classification to brain tumor and bone fracture detection, with model validation.',
     tech: ['Python', 'TensorFlow', 'Keras', 'OpenCV'],
     visual: 'vision',
   },
   {
     n: '05',
     title: 'Smart Agriculture Monitoring',
+    shortTitle: 'Smart Agriculture Monitoring System',
     category: 'EMBEDDED · IoT',
     date: 'Dec 2025',
     description: 'An ESP32-based monitoring system for soil nutrients, rainfall, temperature, and humidity to support data-informed agriculture.',
+    implementation: 'Uses an ESP32-based monitoring system for soil nutrients, rainfall, temperature, and humidity.',
     tech: ['ESP32', 'Arduino IDE', 'NPK Sensor', 'Rain Sensor', 'DHT11'],
     visual: 'agriculture',
   },
   {
     n: '06',
     title: 'NICU Vital Signs Monitoring',
+    shortTitle: 'NICU Vital Signs Monitoring System',
     category: 'HEALTH TECH · EMBEDDED',
     date: 'Aug 2025',
     description: 'A prototype for monitoring temperature and pulse / SpO₂ using sensors and GSM-based alerts. This is an academic prototype, not a certified medical device.',
+    implementation: 'Uses sensors to monitor temperature and pulse / SpO₂, with GSM-based alerts. This is an academic prototype, not a certified medical device.',
     tech: ['Arduino Uno', 'DS18B20', 'MAX30102', 'SIM800L', 'ThingSpeak'],
     visual: 'nicu',
   },
@@ -71,57 +108,71 @@ const projects = [
 
 const experience = [
   {
-    role: 'AI/ML Intern',
-    company: 'Infosys Springboard · Internship 7.0',
-    period: 'Aug 2026 — Present',
-    details: 'Hands-on work with AI/ML, NLP, transformer models, Python-based model development, testing, evaluation, and documentation.',
-  },
-  {
-    role: 'Quality Control Intern',
-    company: 'Enercon Asia Pacific Systems Pvt. Ltd. · Hosur',
-    period: 'Jun 2026 — Jul 2026',
-    details: 'Supported quality inspection and electrical testing of transformers, motors, PCBs, relays, sensors, and control components.',
+    role: 'Engineering Intern',
+    company: 'Titan Watches Pvt. Ltd. · Hosur',
+    period: 'Jul 2025 — Dec 2025',
+    details: 'Gained exposure to electronics assembly, automated testing, quality inspection, precision measurement, and manufacturing quality practices.',
+    phase: 'Phase I · Foundation',
   },
   {
     role: 'Embedded Systems Intern',
     company: 'ISM University of Skills · Bengaluru',
     period: 'Apr 2026 — May 2026',
     details: 'Developed Embedded C applications, interfaced sensors, and practiced circuit simulation, debugging, and hardware–software integration.',
+    phase: 'Phase II · Engineering',
   },
   {
-    role: 'Engineering Intern',
-    company: 'Titan Watches Pvt. Ltd. · Hosur',
-    period: 'Jul 2025 — Dec 2025',
-    details: 'Gained exposure to electronics assembly, automated testing, quality inspection, precision measurement, and manufacturing quality practices.',
+    role: 'Quality Control Intern',
+    company: 'Enercon Asia Pacific Systems Pvt. Ltd. · Hosur',
+    period: 'Jun 2026 — Jul 2026',
+    details: 'Supported quality inspection and electrical testing of transformers, motors, PCBs, relays, sensors, and control components.',
+    phase: 'Phase II · Engineering',
+  },
+  {
+    role: 'AI/ML Intern',
+    company: 'Infosys Springboard · Internship 7.0',
+    period: 'Aug 2026 — Present',
+    details: 'Hands-on work with AI/ML, NLP, transformer models, Python-based model development, testing, evaluation, and documentation.',
+    current: true,
+    phase: 'Phase III · Intelligence',
+  },
+  {
+    role: 'Graduate Trainee (GTE)',
+    company: 'Bajaj Engineering Skill Training · PES University, Bangalore',
+    details: 'Skill training in the field of E-Mobility.',
   },
 ];
 
-const awards = [
-  ['01', '1st Place — Brain Tumor Detection using CNN', 'VELONIX 2K25 · Er. Perumal Manimekalai College of Engineering · 2025'],
-  ['02', '1st Place — Wireless Electricity', 'National Level Symposium · PSV College of Engineering, Krishnagiri · 2025'],
-  ['03', '2nd Place — AI-Powered Image Processing', 'PRAGYA 2K24 · R.P. Sarathy Institute of Technology, Salem · 2024'],
-  ['04', '1st Place — AquaVolt: Telemetry & Monitoring', 'Reviva’26 · Government College of Engineering, Bargur · 2026'],
-  ['05', '2nd Place — AquaVolt: Telemetry & Monitoring', 'National Level Symposium · Paavai Engineering College, Namakkal · 2026'],
-  ['06', 'Participant — TN-IMPACT Hackathon', 'AquaVolt: Telemetry & Monitoring System · SONA College of Technology, Salem · 2026'],
+const skills = [
+  'Embedded Systems',
+  'IoT',
+  'ESP32',
+  'Arduino',
+  'Verilog HDL',
+  'Python',
+  'AI/ML',
+  'CNN',
+  'Communication Systems',
 ];
 
 const skillGroups = [
-  { title: 'Embedded & Hardware', items: ['Embedded C', 'Arduino UNO', 'ESP32', '8051', 'Sensor interfacing', 'Hardware debugging'] },
-  { title: 'AI & Programming', items: ['Python', 'TensorFlow', 'CNN', 'NLP', 'BERT / DistilBERT', 'C / C++'] },
-  { title: 'IoT & Connectivity', items: ['MQTT concepts', 'Blynk', 'ThingSpeak', 'Wireless communication', 'Networking'] },
-  { title: 'Tools & Systems', items: ['Verilog HDL', 'FPGA / RTL', 'Proteus', 'Tinkercad', 'Git / GitHub', 'VS Code', 'PLC / SCADA'] },
+  { title: 'Embedded Systems', mark: '01', items: ['Embedded C', 'Arduino UNO', '8051'] },
+  { title: 'VLSI & Digital Design', mark: '02', items: ['Verilog HDL', 'FPGA / RTL', 'PLC / SCADA'] },
+  { title: 'AI / Machine Learning', mark: '03', items: ['TensorFlow', 'CNN', 'NLP', 'BERT / DistilBERT', 'Machine Learning'] },
+  { title: 'Programming', mark: '04', items: ['Python', 'C / C++'] },
+  { title: 'IoT & Hardware', mark: '05', items: ['ESP32', 'MQTT concepts', 'Blynk', 'ThingSpeak', 'Sensor interfacing', 'Hardware debugging'] },
+  { title: 'Tools & Simulation', mark: '06', items: ['Git / GitHub', 'VS Code', 'Proteus', 'Tinkercad'] },
+  { title: 'Communication Systems', mark: '07', items: ['Communication Systems', 'Wireless communication', 'Networking'] },
 ];
-
-const categories = ['All', 'Embedded · IoT', 'AI · ML', 'VLSI'];
 
 function ProjectVisual({ type, title }) {
   return (
-    <div className={`project-visual project-visual-${type}`}>
-      <svg viewBox="0 0 520 300" role="img" aria-label={`${title} technical illustration`}>
-        <title>{title}</title>
+    <div className={`project-visual project-visual-${type}`} aria-hidden="true">
+      <svg viewBox="0 0 520 300">
+        <title>{title} technical illustration</title>
         <path className="visual-rule" d="M24 42H496M24 258H496" />
         <text className="visual-label" x="28" y="30">ENGINEERING NOTE / {type.toUpperCase()}</text>
-        <text className="visual-index" x="464" y="280">{type === 'aquavolt' ? '03' : type === 'wellness' ? '02' : type === 'vision' ? '04' : type === 'agriculture' ? '05' : type === 'nicu' ? '06' : '01'}</text>
+        <text className="visual-index" x="464" y="280">{type === 'dct' ? '01' : type === 'wellness' ? '02' : type === 'aquavolt' ? '03' : type === 'vision' ? '04' : type === 'agriculture' ? '05' : '06'}</text>
         {type === 'dct' && (
           <>
             <text className="visual-data" x="34" y="76">2D DCT</text>
@@ -208,22 +259,200 @@ function ProjectVisual({ type, title }) {
   );
 }
 
-function DownloadIcon() {
+function Icon({ name }) {
+  if (name === 'play') {
+    return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" fill="currentColor" /></svg>;
+  }
+  if (name === 'close') {
+    return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>;
+  }
+  if (name === 'download') {
+    return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0 3-3m-3 3-3-3M2.5 10.75v2.75h11v-2.75" /></svg>;
+  }
+  if (name === 'left' || name === 'right') {
+    return <svg viewBox="0 0 16 16" aria-hidden="true"><path d={name === 'left' ? 'm10 3-5 5 5 5' : 'm6 3 5 5-5 5'} /></svg>;
+  }
+  return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8m-3-3 3 3-3 3" /></svg>;
+}
+
+function TemporalTreeBackground({ treeRef }) {
   return (
-    <svg className="download-icon" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M8 1.75v8.5m0 0 3-3m-3 3-3-3M2.5 10.75v2.75h11v-2.75" />
+    <svg
+      className="temporal-tree"
+      ref={treeRef}
+      viewBox="0 0 1440 5200"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="tree-gradient" x1="0" y1="1" x2="0.8" y2="0">
+          <stop offset="0" stopColor="#9a80b7" />
+          <stop offset=".48" stopColor="#7047a8" />
+          <stop offset="1" stopColor="#c0a3e6" />
+        </linearGradient>
+        <radialGradient id="tree-aura">
+          <stop offset="0" stopColor="#563577" stopOpacity=".25" />
+          <stop offset="1" stopColor="#100d17" stopOpacity="0" />
+        </radialGradient>
+        <filter id="tree-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="720" cy="2540" rx="510" ry="2500" fill="url(#tree-aura)" />
+      <g className="tree-branches" fill="none" stroke="url(#tree-gradient)" strokeLinecap="round" filter="url(#tree-glow)">
+        <path className="tree-trunk" pathLength="1" d="M720 5200 C698 4600 755 4170 717 3600 C681 3000 770 2570 720 2070 C674 1540 759 1000 713 0" />
+        <path className="tree-branch" pathLength="1" d="M720 4650 C570 4530 485 4380 262 4315 C181 4291 116 4250 38 4165" />
+        <path className="tree-branch" pathLength="1" d="M720 4410 C874 4310 963 4160 1191 4110 C1270 4092 1340 4025 1410 3942" />
+        <path className="tree-branch" pathLength="1" d="M711 3920 C562 3847 451 3690 294 3655 C202 3634 139 3562 72 3464" />
+        <path className="tree-branch" pathLength="1" d="M722 3620 C881 3530 1002 3378 1172 3343 C1266 3324 1328 3241 1403 3150" />
+        <path className="tree-branch" pathLength="1" d="M714 3092 C550 2990 478 2834 277 2777 C191 2753 109 2688 31 2580" />
+        <path className="tree-branch" pathLength="1" d="M728 2760 C898 2667 1007 2521 1192 2480 C1271 2462 1349 2398 1410 2314" />
+        <path className="tree-branch" pathLength="1" d="M713 2215 C564 2130 461 1980 277 1939 C185 1919 115 1842 39 1750" />
+        <path className="tree-branch" pathLength="1" d="M726 1890 C873 1801 991 1655 1192 1603 C1281 1580 1349 1502 1415 1414" />
+        <path className="tree-branch" pathLength="1" d="M713 1350 C551 1243 465 1115 282 1061 C188 1033 120 966 48 868" />
+        <path className="tree-branch" pathLength="1" d="M722 1014 C884 932 985 772 1173 738 C1277 719 1344 641 1402 554" />
+        <path className="tree-branch" pathLength="1" d="M714 500 C578 423 491 296 333 250 C229 220 157 164 93 86" />
+        <path className="tree-branch" pathLength="1" d="M719 0 C865 87 963 180 1111 219 C1228 250 1294 317 1366 401" />
+      </g>
+      <g className="tree-particles" fill="#d1c2e7">
+        <circle r="4"><animateMotion dur="11s" repeatCount="indefinite" path="M720 4650 C570 4530 485 4380 262 4315 C181 4291 116 4250 38 4165" /></circle>
+        <circle r="3"><animateMotion dur="13s" begin="-6s" repeatCount="indefinite" path="M722 3620 C881 3530 1002 3378 1172 3343 C1266 3324 1328 3241 1403 3150" /></circle>
+        <circle r="3.5"><animateMotion dur="15s" begin="-8s" repeatCount="indefinite" path="M713 2215 C564 2130 461 1980 277 1939 C185 1919 115 1842 39 1750" /></circle>
+        <circle r="3"><animateMotion dur="12s" begin="-3s" repeatCount="indefinite" path="M726 1890 C873 1801 991 1655 1192 1603 C1281 1580 1349 1502 1415 1414" /></circle>
+        <circle r="3.5"><animateMotion dur="14s" begin="-10s" repeatCount="indefinite" path="M714 500 C578 423 491 296 333 250 C229 220 157 164 93 86" /></circle>
+        <circle r="3"><animateMotion dur="16s" begin="-5s" repeatCount="indefinite" path="M719 0 C865 87 963 180 1111 219 C1228 250 1294 317 1366 401" /></circle>
+      </g>
     </svg>
   );
 }
 
+function LaboratoryBackdrop() {
+  return (
+    <div className="hero-lab-scene" aria-hidden="true">
+      <svg viewBox="0 0 1600 850" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="lab-atmosphere">
+            <stop offset="0" stopColor="#492f6e" stopOpacity=".6" />
+            <stop offset="1" stopColor="#08080c" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="lab-screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#21172e" stopOpacity=".34" />
+            <stop offset="1" stopColor="#100d16" stopOpacity=".12" />
+          </linearGradient>
+          <filter id="lab-soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+        </defs>
+        <rect width="1600" height="850" fill="#08080c" />
+        <ellipse cx="1040" cy="374" rx="690" ry="540" fill="url(#lab-atmosphere)" />
+        <g fill="none" stroke="#694a88" strokeOpacity=".24">
+          <path d="M0 95h220l50 44h235M1600 105h-245l-60 48h-190" />
+          <path d="M0 648h282l80-88h154M1600 656h-310l-88-96h-95" />
+          <path d="M85 0v124m25-124v84m1290-84v112m25-112v74" />
+          <path d="M0 730 295 600m1305 130-295-130M490 850l135-236m350 236L840 614" />
+          <path d="M190 0 90 340v230m1310-570 110 340v230" />
+        </g>
+        <g fill="url(#lab-screen)" stroke="#9c74cd" strokeOpacity=".37">
+          <path d="M85 205h323l-24 203H61z" />
+          <path d="M1210 185h315l27 208h-327z" />
+          <path d="M119 435h225l-13 107H106z" />
+          <path d="M1278 425h205l14 117h-205z" />
+        </g>
+        <g fill="none" stroke="#b899e3" strokeOpacity=".6" strokeWidth="1.5">
+          <path d="M100 237h126m-126 14h82m-82 14h104m-104 82h279" />
+          <path d="m108 376 30-28 25 10 26-44 31 16 32-34 25 21 41-53" />
+          <path d="M1230 219h210m-210 14h145m-145 14h176m-176 114h246" />
+          <path d="m1235 354 39-22 26 9 31-47 32 17 26-33 42 13 39-44" />
+          <path d="M128 467h176m-176 17h131m-131 17h153M1294 458h165m-165 17h132m-132 17h147" />
+        </g>
+        <g fill="none" stroke="#b899e3" strokeOpacity=".42">
+          <path d="M550 154h184l33 33v143H550zM567 174h150v110H567z" />
+          <path d="M585 251h114m-114 14h82m-82 14h103" />
+          <path d="M920 150h164v151H920zM941 171h122v81H941z" />
+          <path d="m951 236 28-32 24 16 23-25 28 17" />
+          <circle cx="646" cy="225" r="48" strokeDasharray="3 7" />
+          <circle cx="1002" cy="211" r="59" strokeDasharray="2 8" />
+          <path d="M730 420h141m-115 18h90m-68 18h46M770 456v83m61-83v83" />
+        </g>
+        <g fill="#c5ace9" opacity=".8">
+          <circle cx="109" cy="236" r="2" /><circle cx="1490" cy="219" r="2" />
+          <circle cx="567" cy="174" r="2" /><circle cx="1063" cy="171" r="2" />
+          <circle cx="646" cy="225" r="2.5" /><circle cx="1002" cy="211" r="2.5" />
+        </g>
+        <path d="M0 718h1600" stroke="#8467ab" strokeOpacity=".2" />
+        <path d="M430 850 700 637h200l270 213" fill="none" stroke="#74538f" strokeOpacity=".14" />
+        <path d="M800 620v230" stroke="#c8a9ee" strokeOpacity=".36" filter="url(#lab-soft-glow)" />
+      </svg>
+    </div>
+  );
+}
+
 function App() {
+  const [audience, setAudience] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState('All');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [isEntering, setIsEntering] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const carouselRefs = useRef({});
+  const treeRef = useRef(null);
+  const modalCloseRef = useRef(null);
+  const returnFocusRef = useRef(null);
+  const audienceIntro = audienceProfiles.find((item) => item.id === audience);
 
   useEffect(() => {
-    const revealItems = document.querySelectorAll('.scroll-reveal');
+    let frame = 0;
+    const updateScrollState = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const scrolled = window.scrollY > 24;
+        setIsScrolled((current) => current === scrolled ? current : scrolled);
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
+        treeRef.current?.querySelectorAll('[pathLength="1"]').forEach((path) => {
+          path.style.strokeDashoffset = String(.15 * (1 - progress));
+          path.style.opacity = String(.65 + progress * .22);
+        });
+      });
+    };
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
-    if (!('IntersectionObserver' in window)) {
+  useEffect(() => {
+    if (!isEntering) return undefined;
+    const timer = window.setTimeout(() => setIsEntering(false), 1500);
+    return () => window.clearTimeout(timer);
+  }, [isEntering]);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll('main > section[id], #education');
+    if (!('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const active = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (active) setActiveSection(active.target.id);
+    }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-15% 0px -35% 0px' });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll('.reveal');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       revealItems.forEach((item) => item.classList.add('is-visible'));
       return undefined;
     }
@@ -235,274 +464,304 @@ function App() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
     revealItems.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [filter]);
+  }, []);
 
-  function handlePortraitPointerMove(event) {
-    if (event.pointerType !== 'mouse') return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty('--portrait-rotate-x', `${-y * 3}deg`);
-    event.currentTarget.style.setProperty('--portrait-rotate-y', `${x * 4}deg`);
+  function scrollCarousel(id, direction) {
+    const carousel = carouselRefs.current[id];
+    if (!carousel) return;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    carousel.scrollBy({ left: direction * Math.max(carousel.clientWidth * 0.78, 280), behavior });
   }
 
-  function resetPortraitPointer(event) {
-    if (event.pointerType !== 'mouse') return;
-    event.currentTarget.style.setProperty('--portrait-rotate-x', '0deg');
-    event.currentTarget.style.setProperty('--portrait-rotate-y', '-2deg');
+  function openProject(project) {
+    returnFocusRef.current = document.activeElement;
+    setSelectedProject(project);
   }
 
-  const filteredProjects = projects.filter((project) => {
-    if (filter === 'All') return true;
-    if (filter === 'Embedded · IoT') return project.category.includes('EMBEDDED') || project.category.includes('IoT');
-    if (filter === 'AI · ML') return project.category.includes('AI') || project.category.includes('NLP') || project.category.includes('COMPUTER VISION');
-    return project.category.includes('VLSI');
-  });
+  function closeProject() {
+    setSelectedProject(null);
+    window.requestAnimationFrame(() => returnFocusRef.current?.focus());
+  }
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <a className="brand" href="#home" aria-label="Bhuvanesh home">
-            <span className="brand-mark">B<span>.</span></span>
-            <span className="brand-name">Bhuvanesh S<small>Electronics & Communication</small></span>
-          </a>
-          <button
-            className="menu-toggle"
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            aria-expanded={menuOpen}
-          >
-            <span />
-            <span />
-          </button>
-          <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
-            {[
-              ['About', '#about'],
-              ['Projects', '#projects'],
-              ['Experience', '#experience'],
-              ['Recognition', '#achievements'],
-            ].map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-            ))}
-            <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Get in touch <span>↗</span></a>
-          </nav>
-        </div>
+    <div className={`portfolio-app${isEntering ? ' is-entering' : ''}`}>
+      <TemporalTreeBackground treeRef={treeRef} />
+      {isEntering && <div className="entry-curtain" aria-hidden="true"><span className="entry-portal" /></div>}
+      <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
+        <a className="brand" href="#home" aria-label="Bhuvanesh S home">
+          <span className="brand-mark">B<span>.</span>S</span>
+        </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span /><span />
+        </button>
+        <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} id="primary-navigation" aria-label="Main navigation">
+          <a className={activeSection === 'home' ? 'is-active' : ''} href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+          <a className={activeSection === 'about' ? 'is-active' : ''} href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a className={activeSection === 'projects' ? 'is-active' : ''} href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+          <a className={activeSection === 'skills' ? 'is-active' : ''} href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
+          <a className={activeSection === 'experience' ? 'is-active' : ''} href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
+          <a className={activeSection === 'education' ? 'is-active' : ''} href="#education" onClick={() => setMenuOpen(false)}>Education</a>
+          <a className={activeSection === 'contact' ? 'is-active' : ''} href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        </nav>
+        <a className="header-resume" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf">
+          <Icon name="download" /> Resume
+        </a>
       </header>
 
       <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <h1 className="hero-name">Bhuvanesh S</h1>
-            <p className="eyebrow"><span /> Electronics & Communication Engineering · Class of 2027</p>
-            <h2 className="hero-statement" aria-label="Building intelligent systems.">
-              <span className="hero-statement-line"><span>Building intelligent</span></span>
-              <span className="hero-statement-line"><span>systems.</span></span>
-            </h2>
-            <p className="hero-intro">
-              I’m an ECE student in Hosur exploring embedded systems, IoT, VLSI, and AI/ML. I enjoy turning engineering ideas into practical prototypes and intelligent systems.
+        <section className="hero-billboard" id="home">
+          <LaboratoryBackdrop />
+          <div className="hero-photo" aria-label="Profile portrait">
+            <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Bhuvanesh S" />
+            <span className="portrait-scan" aria-hidden="true" />
+            <div className="poster-caption"><span>ECE · CLASS OF 2027</span><span>HOSUR, INDIA</span></div>
+          </div>
+          <div className="hero-content">
+            <p className="hero-kicker"><span className="status-light" /> ELECTRONICS & COMMUNICATION ENGINEERING</p>
+            <h1 className="hero-name">{profile.name}</h1>
+            <p className="hero-profession">Electronics & Communication Engineering Student</p>
+            <h2>Building intelligent systems.</h2>
+            <p className="hero-description">
+              {audienceIntro?.message || 'Electronics & Communication Engineering student exploring Embedded Systems, IoT, VLSI, and AI/ML—building practical prototypes at the intersection of hardware and intelligence.'}
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">Explore selected work <span>↘</span></a>
-              <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn profile <span>↗</span></a>
-              <a className="resume-link" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf">
-                <DownloadIcon /> Download Resume
-              </a>
+              <a className="action-button action-primary" href="#projects"><Icon name="play" /> View Projects</a>
+              <a className="action-button action-secondary" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
+              <a className="action-button action-contact" href="#contact">Contact Me <Icon name="arrow" /></a>
             </div>
-            <div className="hero-meta">
-              <span>{profile.location}</span>
-              <span>Open to internships & entry-level opportunities</span>
+            <div className="hero-tags">
+              <span>Embedded Systems</span><i>·</i><span>IoT</span><i>·</i><span>VLSI</span><i>·</i><span>AI / ML</span>
             </div>
           </div>
-          <div className="portrait-entry">
-            <div className="portrait-float">
-              <figure
-                className="hero-portrait"
-                onPointerMove={handlePortraitPointerMove}
-                onPointerLeave={resetPortraitPointer}
-              >
-                <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Bhuvanesh S" />
-                <figcaption><span>BHUVANESH S</span><span>ECE · EMBEDDED SYSTEMS · IoT</span></figcaption>
-              </figure>
-            </div>
-          </div>
+          <a className="billboard-scroll" href="#projects" aria-label="Scroll to projects"><span /> Explore portfolio</a>
         </section>
 
-        <div className="discipline-strip" aria-label="Areas of interest">
-          <div className="section-wrap discipline-inner">
-            <span>Areas of practice</span>
-            <p>Embedded systems <i>·</i> Internet of Things <i>·</i> VLSI & RTL <i>·</i> AI / ML <i>·</i> Hardware integration</p>
+        <section className="content-section about-section" id="about">
+          <div className="section-intro reveal">
+            <p className="section-eyebrow">ABOUT</p>
+            <h2>Curiosity, made practical.</h2>
           </div>
-        </div>
-
-        <section className="section-wrap content-section about-section" id="about">
-          <div className="section-heading scroll-reveal">
-            <div><span className="section-kicker">01 / ABOUT</span><h2>Curiosity, made<br />practical.</h2></div>
-            <p className="heading-note">A foundation in electronics, with a growing interest in the systems that connect hardware and intelligence.</p>
-          </div>
-          <div className="about-grid scroll-reveal">
+          <div className="about-layout reveal">
             <div className="about-copy">
               <p>I’m pursuing a <strong>B.E. in Electronics & Communication Engineering</strong> at Er. Perumal Manimekalai College of Engineering, Hosur. My interests span microcontrollers and sensor interfaces to digital architectures and machine-learning applications.</p>
               <p>Through academic projects and industrial internships, I’ve explored prototype development, hardware debugging, quality inspection, and model development. I’m keen to keep learning, collaborate with engineering teams, and contribute to solutions that solve real problems.</p>
-              <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">Explore my GitHub <span>↗</span></a>
             </div>
-            <div className="stats-grid" aria-label="Portfolio at a glance">
+            <div className="about-stats">
               <div><strong>06<span>+</span></strong><span>Projects documented</span></div>
               <div><strong>04</strong><span>Internship experiences</span></div>
               <div><strong>07.85</strong><span>CGPA out of 10</span></div>
-              <div><strong>06<span>+</span></strong><span>Awards & recognitions</span></div>
             </div>
           </div>
-          <div className="education-strip scroll-reveal">
-            <span className="education-label">EDUCATION</span>
-            <div><h3>B.E. Electronics & Communication Engineering</h3><p>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</p></div>
-            <span className="education-date">2023 — 2027 <small>EXPECTED</small></span>
-          </div>
-        </section>
-
-        <section className="projects-section" id="projects">
-          <div className="section-wrap content-section">
-            <div className="section-heading scroll-reveal">
-              <div><span className="section-kicker">02 / SELECTED WORK</span><h2>Projects with a<br />purpose.</h2></div>
-              <p className="heading-note">Embedded prototypes, connected systems, digital design, and applied AI—each an opportunity to learn by building.</p>
-            </div>
-            <div className="filter-row scroll-reveal" role="group" aria-label="Filter projects">
-              {categories.map((category) => {
-                const count = category === 'All'
-                  ? projects.length
-                  : projects.filter((project) => {
-                    if (category === 'Embedded · IoT') return project.category.includes('EMBEDDED') || project.category.includes('IoT');
-                    if (category === 'AI · ML') return project.category.includes('AI') || project.category.includes('NLP') || project.category.includes('COMPUTER VISION');
-                    return project.category.includes('VLSI');
-                  }).length;
-                return (
-                  <button
-                    key={category}
-                    className={filter === category ? 'filter-btn active' : 'filter-btn'}
-                    type="button"
-                    aria-pressed={filter === category}
-                    onClick={() => setFilter(category)}
-                  >
-                    {category}<span>{String(count).padStart(2, '0')}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="project-list">
-              {filteredProjects.map((project, index) => (
-                <article className="project-row scroll-reveal" key={project.n} style={{ transitionDelay: `${(index % 4) * 75}ms` }}>
-                  <ProjectVisual type={project.visual} title={project.title} />
-                  <div className="project-copy">
-                    <div className="project-meta">
-                      <span>{project.category}</span>
-                      {project.featured && <span className="project-featured">Featured project</span>}
-                      <span>{project.date}</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="tech-list">{project.tech.map((item) => <span key={item}>{item}</span>)}</div>
-                    <a className="project-link" href={profile.github} target="_blank" rel="noreferrer">View code on GitHub <span>↗</span></a>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="github-callout scroll-reveal">
-              <p>More experiments and code</p>
-              <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">Visit GitHub <span>↗</span></a>
-            </div>
+          <div className="education-row reveal" id="education">
+            <span className="section-eyebrow">EDUCATION</span>
+            <div><strong>B.E. Electronics & Communication Engineering</strong><span>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</span></div>
+            <span>2023 — 2027 · EXPECTED</span>
           </div>
         </section>
 
-        <section className="section-wrap content-section skills-section">
-          <div className="section-heading scroll-reveal">
-            <div><span className="section-kicker">03 / TOOLKIT</span><h2>Tools for the<br />work at hand.</h2></div>
-            <p className="heading-note">A growing toolkit across electronics, firmware, connected devices, and intelligent applications.</p>
+        <section className="content-section project-section" id="projects">
+          <CarouselHeader title="Projects" subtitle="Selected engineering projects" id="trending" onScroll={scrollCarousel} />
+          <div className="carousel-track dossier-track" ref={(node) => { carouselRefs.current.trending = node; }} aria-label="Projects">
+            {projects.map((project, index) => (
+              <button
+                type="button"
+                className={`title-card dossier-card${project.featured ? ' featured-poster' : ''}`}
+                key={project.n}
+                onClick={() => openProject(project)}
+                aria-label={`View project details: ${project.shortTitle}`}
+                style={{ '--card-index': index }}
+              >
+                <ProjectVisual type={project.visual} title={project.title} />
+                <span className="card-open"><Icon name="play" /></span>
+                <span className="poster-topline"><span>PROJECT · {project.n}</span><span>{project.ongoing ? 'ONGOING' : 'COMPLETED'}</span></span>
+                <span className="card-caption">
+                  <span className="card-category">{project.category}</span>
+                  <strong>{project.shortTitle}</strong>
+                  <span className="poster-details">
+                    <span className="poster-description">{project.description}</span>
+                    <span className="poster-tech">{project.tech.slice(0, 4).join(' · ')}</span>
+                    <span className="poster-action">View project details <Icon name="arrow" /></span>
+                  </span>
+                </span>
+              </button>
+            ))}
           </div>
-          <div className="skills-grid">
+        </section>
+
+        <section className="content-section skills-section" id="skills">
+          <div className="section-intro reveal">
+            <p className="section-eyebrow">TECHNICAL AREAS</p>
+            <h2>Skills</h2>
+          </div>
+          <div className="skill-ribbon reveal">
+            {skills.map((skill, index) => <span className="skill-pill" key={skill} style={{ '--skill-index': index }}>{skill}</span>)}
+          </div>
+          <div className="skill-details">
             {skillGroups.map((group, index) => (
-              <article className="skill-group scroll-reveal" key={group.title} style={{ transitionDelay: `${index * 75}ms` }}>
-                <span className="skill-index">0{index + 1}</span>
+              <article className="skill-detail reveal" key={group.title} style={{ '--reveal-delay': `${index * 70}ms` }}>
+                <span className="detail-index">{group.mark}</span>
+                <span className="skill-emblem" aria-hidden="true">{group.mark}</span>
                 <h3>{group.title}</h3>
-                <ul>{group.items.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+                <p>{group.items.join(' · ')}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="experience-section" id="experience">
-          <div className="section-wrap content-section">
-            <div className="section-heading scroll-reveal">
-              <div><span className="section-kicker">04 / EXPERIENCE</span><h2>Learning by<br />doing.</h2></div>
-              <p className="heading-note">Experience across AI workflows, embedded development, electronics testing, and manufacturing quality.</p>
-            </div>
-            <div className="timeline">
-              {experience.map((item, index) => (
-                <article className="timeline-item scroll-reveal" key={item.company} style={{ transitionDelay: `${index * 70}ms` }}>
-                  <span className="timeline-index">0{index + 1}</span>
-                  <div className="timeline-content">
-                    <div className="timeline-top"><div><h3>{item.role}</h3><p>{item.company}</p></div><span className="timeline-period">{item.period}</span></div>
-                    <p className="timeline-details">{item.details}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+        <section className="content-section journey-section" id="experience">
+          <div className="carousel-heading reveal">
+            <div><p className="section-eyebrow">INTERNSHIPS & PROFESSIONAL EXPERIENCE</p><h2>Experience</h2></div>
           </div>
-        </section>
-
-        <section className="section-wrap content-section awards-section" id="achievements">
-          <div className="section-heading scroll-reveal">
-            <div><span className="section-kicker">05 / RECOGNITION</span><h2>Milestones<br />along the way.</h2></div>
-            <p className="heading-note">Recognition earned through student projects, technical events, and engineering competitions.</p>
-          </div>
-          <div className="awards-list">
-            {awards.map(([number, title, detail]) => (
-              <article className="award-row scroll-reveal" key={number} style={{ transitionDelay: `${(Number(number) - 1) * 55}ms` }}>
-                <span className="award-number">{number}</span>
-                <div><h3>{title}</h3><p>{detail}</p></div>
-                <span className="award-arrow" aria-hidden="true">↗</span>
+          <div className="mission-timeline" aria-label="Professional experience timeline">
+            {experience.map((item, index) => (
+              <article className="mission-record reveal" key={item.company} style={{ '--reveal-delay': `${index * 70}ms` }}>
+                <span className="mission-marker" aria-hidden="true" />
+                <div className="mission-stamp"><span>EXPERIENCE</span><strong>0{index + 1}</strong></div>
+                <div className="mission-copy">
+                  {item.period && <div className="mission-meta"><time>{item.period}</time></div>}
+                  {item.current && <span className="current-marker">CURRENT</span>}
+                  <h3>{item.role}</h3>
+                  <p className="journey-company">{item.company}</p>
+                  <p className="journey-details">{item.details}</p>
+                </div>
               </article>
             ))}
           </div>
-          <div className="extra-roles scroll-reveal">
-            <h3 className="extra-roles-title">BEYOND THE CLASSROOM</h3>
-            <div className="extra-roles-featured">Google Student Ambassador · 2026</div>
-            <div className="extra-roles-list">
-              <span>President · Maths Club, PMC Tech</span>
-              <span>National Entrepreneurship Challenge · IIT Bombay, 2024</span>
-            </div>
-          </div>
         </section>
 
-        <section className="contact-section" id="contact">
-          <div className="section-wrap contact-inner">
-            <span className="section-kicker">06 / CONTACT</span>
-            <div className="contact-heading">
-              <h2>Good work starts<br />with a conversation.</h2>
-              <p>I’m open to internships, entry-level opportunities, project collaborations, and conversations about embedded systems and AI.</p>
-            </div>
-            <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<span>↗</span></a>
-            <div className="contact-links">
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-              <a href={profile.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-              <a className="resume-contact-link" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><DownloadIcon /> Download Resume</a>
-              <a href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone}</a>
-            </div>
+        <section className="contact-section content-section" id="contact">
+          <div className="contact-main reveal">
+            <p className="section-eyebrow">CONTACT</p>
+            <h2>Ready to build something extraordinary?</h2>
+            <p>Open to internships, entry-level opportunities, project collaborations, and conversations about embedded systems and AI.</p>
+            <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<Icon name="arrow" /></a>
+          </div>
+          <div className="contact-links reveal">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" /></a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a>
+            <a href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone}</a>
+            <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
           </div>
         </section>
       </main>
 
-      <footer className="footer section-wrap">
-        <a className="brand" href="#home"><span className="brand-mark">B<span>.</span></span><span className="brand-name">Bhuvanesh S<small>Electronics & Communication</small></span></a>
-        <span>Designed & built with curiosity · © {new Date().getFullYear()}</span>
-        <a className="back-top" href="#home">Back to top ↑</a>
+      <footer className="site-footer">
+        <a className="brand" href="#home"><span className="brand-mark">B<span>.</span></span><span className="brand-name">BHUVANESH S</span></a>
+        <span>Electronics & Communication Engineering · Hosur, India</span>
+        <a href="#home">Back to top ↑</a>
       </footer>
-    </>
+
+      {!audience && <AudiencePicker onSelect={setAudience} />}
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={closeProject}
+          closeRef={modalCloseRef}
+        />
+      )}
+    </div>
+  );
+}
+
+function CarouselHeader({ title, subtitle, id, onScroll }) {
+  return (
+    <div className="carousel-heading reveal">
+      <div><p className="section-eyebrow">{subtitle}</p><h2>{title}</h2></div>
+      <div className="carousel-controls">
+        <button type="button" aria-label={`Scroll ${title} left`} onClick={() => onScroll(id, -1)}><Icon name="left" /></button>
+        <button type="button" aria-label={`Scroll ${title} right`} onClick={() => onScroll(id, 1)}><Icon name="right" /></button>
+      </div>
+    </div>
+  );
+}
+
+function AudiencePicker({ onSelect }) {
+  const firstProfileRef = useRef(null);
+
+  useEffect(() => {
+    firstProfileRef.current?.focus();
+  }, []);
+
+  return (
+    <div className="audience-screen" role="dialog" aria-modal="true" aria-labelledby="audience-title">
+      <div className="audience-panel">
+        <p className="audience-overline">BHUVANESH S · PORTFOLIO</p>
+        <h1 id="audience-title">Choose your perspective</h1>
+        <p className="audience-description">Select a tailored introduction to my work.</p>
+        <div className="audience-options">
+          {audienceProfiles.map((item, index) => (
+            <button type="button" key={item.id} ref={index === 0 ? firstProfileRef : null} onClick={() => onSelect(item.id)}>
+              <span className={`audience-avatar avatar-${item.color}`}>{item.mark}</span>
+              <span>{item.name}</span>
+            </button>
+          ))}
+        </div>
+        <span className="audience-footnote">ELECTRONICS & COMMUNICATION ENGINEERING · CLASS OF 2027</span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectModal({ project, onClose, closeRef }) {
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'Tab') {
+        const focusable = modalRef.current?.querySelectorAll('button, a[href]');
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.body.classList.add('modal-open');
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.classList.remove('modal-open');
+    };
+  }, [onClose]);
+
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={modalRef}>
+        <button className="modal-close" type="button" onClick={onClose} ref={closeRef} aria-label="Close project details"><Icon name="close" /></button>
+        <ProjectVisual type={project.visual} title={project.title} />
+        <div className="modal-content">
+          <p className="section-eyebrow">PROJECT DETAILS · {project.date}</p>
+          <h2 id="modal-title">{project.shortTitle}</h2>
+          <div className="modal-section"><span>OVERVIEW</span><p>{project.description}</p></div>
+          <div className="modal-section"><span>IMPLEMENTATION</span><p>{project.implementation}</p></div>
+          <div className="modal-section modal-tech"><span>TECHNOLOGIES</span><p>{project.tech.join(' · ')}</p></div>
+          <div className="modal-section modal-results">
+            <span>RESULTS</span>
+            <p>No measured results are listed in the supplied project details.</p>
+          </div>
+          <a className="action-button action-primary modal-github" href={profile.github} target="_blank" rel="noreferrer">View GitHub profile <Icon name="arrow" /></a>
+        </div>
+      </section>
+    </div>
   );
 }
 

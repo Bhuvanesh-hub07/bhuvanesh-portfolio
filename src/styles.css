@@ -1072,9 +1072,7 @@ button.continue-card:hover {
   align-items: start;
   gap: 22px;
   margin-top: 38px;
-  padding: 18px 0;
-  border-top: 1px dashed rgba(161, 138, 195, .32);
-  border-bottom: 1px dashed rgba(161, 138, 195, .32);
+  padding: 0;
 }
 
 .education-row .section-eyebrow {
@@ -1084,7 +1082,7 @@ button.continue-card:hover {
 .education-records {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .education-record {
@@ -1092,26 +1090,43 @@ button.continue-card:hover {
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
+  padding: 16px 18px;
+  border: 1px solid rgba(154, 119, 197, .3);
+  border-radius: 6px;
+  background: linear-gradient(100deg, rgba(20, 17, 28, .9), rgba(14, 12, 19, .92));
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .12);
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+
+.education-record:hover {
+  border-color: rgba(174, 139, 220, .58);
+  box-shadow: 0 0 19px rgba(174, 139, 220, .1);
+  transform: translateY(-2px);
 }
 
 .education-record strong {
+  color: var(--text);
   font-family: var(--display);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .education-record > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
 .education-record .education-date,
 .education-kind {
+  padding: 4px 7px;
+  border: 1px solid rgba(174, 139, 220, .38);
+  border-radius: 3px;
+  background: rgba(112, 71, 168, .17);
   color: var(--gold);
   font-family: var(--mono);
   font-size: 8px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: .06em;
 }
 
@@ -2162,7 +2177,7 @@ button.continue-card:hover {
     grid-template-columns: 1fr;
     gap: 9px 13px;
     margin-top: 27px;
-    padding: 14px 0;
+    padding: 0;
   }
 
   .education-row .section-eyebrow {
@@ -2171,7 +2186,7 @@ button.continue-card:hover {
 
   .education-records {
     grid-column: 1 / -1;
-    gap: 16px;
+    gap: 10px;
   }
 
   .education-record strong {
@@ -2180,6 +2195,10 @@ button.continue-card:hover {
 
   .education-record > span {
     font-size: 9px;
+  }
+
+  .education-record {
+    padding: 14px;
   }
 
   .skill-ribbon {

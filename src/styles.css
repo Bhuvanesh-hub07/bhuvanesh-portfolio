@@ -168,21 +168,19 @@ main {
 
 .brand-mark {
   display: grid;
-  width: 39px;
-  height: 39px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  border: 1px solid rgba(173, 137, 227, .65);
-  border-radius: 50%;
-  color: var(--text);
-  font-family: var(--display);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -.08em;
-  line-height: 1;
+  color: var(--emerald-bright);
+  filter: drop-shadow(0 0 7px rgba(173, 137, 227, .38));
 }
 
-.brand-mark > span {
-  color: var(--gold);
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(173, 137, 227, .55);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .main-nav {
@@ -193,8 +191,7 @@ main {
   gap: clamp(14px, 2vw, 29px);
 }
 
-.main-nav a,
-.header-resume {
+.main-nav a {
   position: relative;
   padding: 8px 0;
   color: rgba(243, 241, 247, .74);
@@ -215,8 +212,7 @@ main {
 }
 
 .main-nav a:hover,
-.main-nav a.is-active,
-.header-resume:hover {
+.main-nav a.is-active {
   color: var(--text);
 }
 
@@ -226,19 +222,6 @@ main {
   left: 0;
 }
 
-.header-resume {
-  display: inline-flex;
-  min-height: 39px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 13px;
-  border: 1px solid rgba(173, 137, 227, .43);
-  border-radius: 4px;
-}
-
-.header-resume svg,
 .action-button svg,
 .contact-links svg,
 .contact-email svg,
@@ -255,11 +238,14 @@ main {
   stroke-width: 1.6;
 }
 
-.header-resume svg,
 .action-primary svg,
 .card-open svg {
   fill: currentColor;
   stroke: none;
+}
+
+.resume-download svg {
+  color: #fff;
 }
 
 .menu-toggle {
@@ -374,26 +360,6 @@ main {
   background: linear-gradient(90deg, transparent, rgba(197, 165, 233, .92), transparent);
   box-shadow: 0 0 14px rgba(137, 90, 188, .62);
   animation: portrait-scan 6s ease-in-out infinite;
-}
-
-.poster-caption {
-  position: absolute;
-  right: 18px;
-  bottom: 17px;
-  left: 18px;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid rgba(179, 147, 215, .25);
-  border-radius: 2px;
-  background: rgba(9, 7, 13, .84);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: .1em;
 }
 
 .hero-content {
@@ -1592,6 +1558,10 @@ button.continue-card:hover {
   color: var(--gold);
 }
 
+.contact-links .resume-download svg {
+  color: #fff;
+}
+
 .site-footer {
   display: flex;
   min-height: 76px;
@@ -2023,10 +1993,6 @@ button.continue-card:hover {
     border-bottom: 0;
   }
 
-  .header-resume {
-    margin-left: 0;
-  }
-
   .hero-content {
     width: min(58%, 590px);
   }
@@ -2059,12 +2025,6 @@ button.continue-card:hover {
   .brand-mark {
     width: 35px;
     height: 35px;
-  }
-
-  .header-resume {
-    min-height: 35px;
-    padding: 0 9px;
-    font-size: 10px;
   }
 
   .menu-toggle {
@@ -2101,14 +2061,6 @@ button.continue-card:hover {
 
   .hero-photo img {
     object-position: center;
-  }
-
-  .poster-caption {
-    right: 11px;
-    bottom: 10px;
-    left: 11px;
-    padding: 6px 8px;
-    font-size: 7px;
   }
 
   .hero-content {
@@ -2560,10 +2512,6 @@ button.continue-card:hover {
 @media (max-width: 380px) {
   :root {
     --gutter: 16px;
-  }
-
-  .header-resume {
-    font-size: 9px;
   }
 
   .hero-name {

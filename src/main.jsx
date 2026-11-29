@@ -493,7 +493,7 @@ function App() {
       {isEntering && <div className="entry-curtain" aria-hidden="true"><span className="entry-portal" /></div>}
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
         <a className="brand" href="#home" aria-label="Bhuvanesh S home">
-          <span className="brand-mark">B<span>.</span>S</span>
+          <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}panther-logo.png`} alt="" /></span>
         </a>
         <button
           className="menu-toggle"
@@ -514,9 +514,6 @@ function App() {
           <a className={activeSection === 'education' ? 'is-active' : ''} href="#education" onClick={() => setMenuOpen(false)}>Education</a>
           <a className={activeSection === 'contact' ? 'is-active' : ''} href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
-        <a className="header-resume" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf">
-          <Icon name="download" /> Resume
-        </a>
       </header>
 
       <main>
@@ -525,7 +522,6 @@ function App() {
           <div className="hero-photo" aria-label="Profile portrait">
             <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Bhuvanesh S" />
             <span className="portrait-scan" aria-hidden="true" />
-            <div className="poster-caption"><span>ECE · CLASS OF 2027</span><span>HOSUR, INDIA</span></div>
           </div>
           <div className="hero-content">
             <p className="hero-kicker"><span className="status-light" /> ELECTRONICS & COMMUNICATION ENGINEERING</p>
@@ -537,7 +533,7 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="action-button action-primary" href="#projects"><Icon name="play" /> View Projects</a>
-              <a className="action-button action-secondary" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
+              <a className="action-button action-secondary resume-download" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
               <a className="action-button action-contact" href="#contact">Contact Me <Icon name="arrow" /></a>
             </div>
             <div className="hero-tags">
@@ -651,13 +647,13 @@ function App() {
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" /></a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a>
             <a href={`tel:${profile.phone}`} aria-label="Call phone">Phone</a>
-            <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
+            <a className="resume-download" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#home"><span className="brand-mark">B<span>.</span></span><span className="brand-name">BHUVANESH S</span></a>
+        <a className="brand" href="#home"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}panther-logo.png`} alt="" /></span><span className="brand-name">BHUVANESH S</span></a>
         <span>Electronics & Communication Engineering · Hosur, India</span>
         <a href="#home">Back to top ↑</a>
       </footer>

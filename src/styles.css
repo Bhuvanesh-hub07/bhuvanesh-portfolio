@@ -378,8 +378,6 @@ main {
 .current-marker,
 .poster-topline,
 .modal-section > span,
-.audience-overline,
-.audience-footnote,
 .file-variant,
 .detail-index {
   font-family: var(--mono);
@@ -412,8 +410,7 @@ main {
 .section-intro h2,
 .carousel-heading h2,
 .contact-main h2,
-.modal-content h2,
-.audience-panel h1 {
+.modal-content h2 {
   font-family: var(--display);
   letter-spacing: -.045em;
 }
@@ -1071,8 +1068,8 @@ button.continue-card:hover {
 
 .education-row {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: start;
   gap: 22px;
   margin-top: 38px;
   padding: 18px 0;
@@ -1081,29 +1078,36 @@ button.continue-card:hover {
 }
 
 .education-row .section-eyebrow {
-  margin: 0;
+  margin: 3px 0 0;
 }
 
-.education-row > div {
+.education-records {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.education-record {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 5px;
 }
 
-.education-row strong {
+.education-record strong {
   font-family: var(--display);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.education-row > div span,
-.education-row > span:last-child {
+.education-record > span {
   color: var(--muted);
   font-size: 10px;
   line-height: 1.5;
 }
 
-.education-row > span:last-child {
+.education-record .education-date,
+.education-kind {
   color: var(--gold);
   font-family: var(--mono);
   font-size: 8px;
@@ -1198,20 +1202,169 @@ button.continue-card:hover {
 .skill-detail h3 {
   position: relative;
   z-index: 1;
-  margin: 20px 0 8px;
+  margin: 17px 0 10px;
   font-family: var(--display);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.skill-detail p {
+.skill-tags {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 4px 7px;
+  border: 1px solid rgba(173, 137, 227, .32);
+  border-radius: 3px;
+  background: rgba(112, 71, 168, .17);
+  color: #e8def5;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.awards-section {
+  background:
+    radial-gradient(ellipse at 92% 38%, rgba(174, 139, 220, .08), transparent 35rem),
+    rgba(13, 11, 18, .82);
+}
+
+.awards-list {
+  position: relative;
+  display: grid;
+  gap: 11px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.award-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 13px 18px;
+  border: 1px solid rgba(154, 119, 197, .25);
+  border-radius: 6px;
+  background: linear-gradient(100deg, rgba(20, 17, 28, .9), rgba(14, 12, 19, .92));
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .12);
+  transition: border-color .24s ease, box-shadow .24s ease;
+}
+
+.award-row:hover {
+  border-color: rgba(174, 139, 220, .53);
+  box-shadow: 0 0 19px rgba(174, 139, 220, .09);
+}
+
+.milestone-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(174, 139, 220, .08);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 8px;
+  box-shadow: 0 0 0 4px rgba(174, 139, 220, .035), 0 0 13px rgba(174, 139, 220, .12);
+}
+
+.award-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+  margin-bottom: 5px;
+}
+
+.achievement-stamp {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid rgba(174, 139, 220, .42);
+  border-radius: 2px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 7px;
+  transform: rotate(-2deg);
+}
+
+.award-row h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.award-row p {
   margin: 0;
   color: var(--muted);
   font-size: 10px;
-  line-height: 1.65;
+  line-height: 1.55;
+}
+
+.beyond-strip {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid rgba(154, 119, 197, .29);
+  border-radius: 6px;
+  background: rgba(24, 19, 32, .48);
+}
+
+.activities-heading {
+  display: block;
+}
+
+.activities-heading .section-eyebrow {
+  margin: 3px 0 8px;
+}
+
+.activities-heading h3 {
+  margin: 0;
+  color: var(--emerald-bright);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 22px;
+}
+
+.activity-list span {
+  position: relative;
+  padding-left: 13px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.activity-list span::before {
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--emerald-bright);
+  content: '';
 }
 
 .journey-section {
@@ -1358,123 +1511,6 @@ button.continue-card:hover {
   font-size: 8px;
 }
 
-.awards-section {
-  background:
-    radial-gradient(ellipse at 92% 38%, rgba(174, 139, 220, .08), transparent 35rem),
-    rgba(13, 11, 18, .82);
-}
-
-.awards-list {
-  position: relative;
-  display: grid;
-  gap: 11px;
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-}
-
-.award-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 50px 90px minmax(0, 1fr) 75px;
-  align-items: center;
-  gap: 14px;
-  min-height: 78px;
-  padding: 13px 18px;
-  border: 1px solid rgba(154, 119, 197, .25);
-  border-radius: 6px;
-  background: linear-gradient(100deg, rgba(20, 17, 28, .9), rgba(14, 12, 19, .92));
-  box-shadow: 0 7px 19px rgba(0, 0, 0, .12);
-  transition: border-color .24s ease, box-shadow .24s ease;
-}
-
-.award-row:hover {
-  border-color: rgba(174, 139, 220, .53);
-  box-shadow: 0 0 19px rgba(174, 139, 220, .09);
-}
-
-.milestone-marker {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: rgba(174, 139, 220, .08);
-  color: var(--gold);
-  font-family: var(--mono);
-  font-size: 8px;
-  box-shadow: 0 0 0 4px rgba(174, 139, 220, .035), 0 0 13px rgba(174, 139, 220, .12);
-}
-
-.achievement-stamp {
-  display: inline-flex;
-  width: max-content;
-  align-items: center;
-  padding: 5px 7px;
-  border: 1px solid rgba(174, 139, 220, .42);
-  border-radius: 2px;
-  color: var(--gold);
-  font-family: var(--mono);
-  font-size: 7px;
-  transform: rotate(-2deg);
-}
-
-.award-row h3 {
-  margin: 0 0 4px;
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.12;
-}
-
-.award-row p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.55;
-}
-
-.award-rule {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(174, 139, 220, .48), transparent);
-}
-
-.beyond-strip {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 24px;
-  margin-top: 24px;
-  padding: 22px;
-  border: 1px solid rgba(154, 119, 197, .29);
-  border-radius: 6px;
-  background: rgba(24, 19, 32, .48);
-}
-
-.beyond-strip .section-eyebrow {
-  margin: 3px 0 0;
-}
-
-.beyond-strip > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px 22px;
-}
-
-.beyond-strip strong {
-  grid-column: 1 / -1;
-  color: var(--emerald-bright);
-  font-family: var(--display);
-  font-size: 23px;
-  font-weight: 750;
-}
-
-.beyond-strip > div span {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
 .contact-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, .55fr);
@@ -1596,107 +1632,6 @@ button.continue-card:hover {
 
 .site-footer > a:last-child:hover {
   color: var(--gold);
-}
-
-.audience-screen {
-  position: fixed;
-  z-index: 50;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 25px;
-  background:
-    radial-gradient(ellipse at 52% 43%, rgba(101, 65, 146, .23), transparent 34rem),
-    rgba(5, 4, 8, .97);
-  backdrop-filter: blur(7px);
-  animation: screen-enter .3s ease both;
-}
-
-.audience-panel {
-  width: min(100%, 790px);
-  padding: clamp(26px, 5vw, 48px);
-  border: 1px solid rgba(173, 137, 227, .29);
-  border-radius: 10px;
-  background:
-    radial-gradient(ellipse at 50% 0, rgba(98, 63, 141, .22), transparent 70%),
-    #100e16;
-  box-shadow: 0 23px 65px rgba(0, 0, 0, .5), inset 0 0 0 5px rgba(173, 137, 227, .025);
-  text-align: center;
-}
-
-.audience-overline {
-  margin: 0 0 13px;
-  color: var(--gold);
-}
-
-.audience-panel h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: clamp(38px, 6vw, 65px);
-  font-weight: 750;
-}
-
-.audience-description {
-  margin: 11px 0 30px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.audience-options {
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 4vw, 45px);
-}
-
-.audience-options button {
-  display: flex;
-  min-width: 130px;
-  flex-direction: column;
-  align-items: center;
-  gap: 11px;
-  padding: 0;
-  color: var(--muted);
-  background: transparent;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
-  transition: color .2s ease, transform .2s ease;
-}
-
-.audience-options button:hover {
-  color: var(--text);
-  transform: translateY(-4px);
-}
-
-.audience-avatar {
-  display: grid;
-  width: 96px;
-  height: 96px;
-  place-items: center;
-  border: 1px solid rgba(173, 137, 227, .34);
-  border-radius: 9px;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(164, 123, 207, .32), transparent 65%),
-    #191621;
-  box-shadow: 0 9px 22px rgba(0, 0, 0, .24);
-  color: var(--emerald-bright);
-  font-family: var(--display);
-  font-size: 42px;
-  font-weight: 750;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.audience-options button:hover .audience-avatar {
-  border-color: var(--gold);
-  box-shadow: 0 0 20px rgba(112, 71, 168, .19);
-}
-
-.audience-footnote {
-  display: block;
-  margin-top: 34px;
-  color: var(--dim);
-  font-size: 8px;
 }
 
 .modal-backdrop {
@@ -2235,27 +2170,27 @@ button.continue-card:hover {
   }
 
   .education-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     gap: 9px 13px;
     margin-top: 27px;
     padding: 14px 0;
   }
 
   .education-row .section-eyebrow {
+    grid-column: auto;
+  }
+
+  .education-records {
     grid-column: 1 / -1;
+    gap: 16px;
   }
 
-  .education-row strong {
-    font-size: 16px;
+  .education-record strong {
+    font-size: 15px;
   }
 
-  .education-row > div span {
+  .education-record > span {
     font-size: 9px;
-  }
-
-  .education-row > span:last-child {
-    max-width: 90px;
-    text-align: right;
   }
 
   .skill-ribbon {
@@ -2281,7 +2216,7 @@ button.continue-card:hover {
 
   .skill-detail h3 {
     margin-top: 14px;
-    font-size: 20px;
+    font-size: 14px;
   }
 
   .mission-timeline {
@@ -2373,19 +2308,8 @@ button.continue-card:hover {
     height: 31px;
   }
 
-  .achievement-stamp {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: 6px;
-  }
-
-  .award-row > div {
-    padding-right: 58px;
-  }
-
   .award-row h3 {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .award-row p {
@@ -2402,13 +2326,9 @@ button.continue-card:hover {
     padding: 17px;
   }
 
-  .beyond-strip > div {
+  .activity-list {
     grid-template-columns: 1fr;
     gap: 9px;
-  }
-
-  .beyond-strip strong {
-    font-size: 20px;
   }
 
   .contact-section {
@@ -2445,35 +2365,6 @@ button.continue-card:hover {
 
   .site-footer > a:last-child {
     margin-left: auto;
-  }
-
-  .audience-panel {
-    padding: 25px 17px;
-  }
-
-  .audience-panel h1 {
-    font-size: clamp(35px, 9.5vw, 50px);
-  }
-
-  .audience-options {
-    gap: 9px;
-  }
-
-  .audience-options button {
-    min-width: 0;
-    flex: 1;
-    font-size: 8px;
-  }
-
-  .audience-avatar {
-    width: min(23vw, 79px);
-    height: min(23vw, 79px);
-    font-size: 34px;
-  }
-
-  .audience-footnote {
-    margin-top: 25px;
-    font-size: 7px;
   }
 
   .modal-backdrop {
@@ -2542,10 +2433,6 @@ button.continue-card:hover {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     transition-delay: 0ms !important;
-  }
-
-  .entry-curtain {
-    display: none;
   }
 
   .tree-particles {

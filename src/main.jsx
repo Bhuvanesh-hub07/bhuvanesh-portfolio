@@ -11,30 +11,6 @@ const profile = {
   linkedin: 'https://www.linkedin.com/in/bhuvanesh-s-5b6689296',
 };
 
-const audienceProfiles = [
-  {
-    id: 'recruiter',
-    name: 'Recruiter',
-    mark: 'R',
-    color: 'red',
-    message: 'An Electronics & Communication Engineering student with hands-on experience across embedded systems, quality control, and AI/ML.',
-  },
-  {
-    id: 'technical',
-    name: 'Technical Team',
-    mark: 'T',
-    color: 'blue',
-    message: 'Exploring embedded systems, IoT, VLSI, and AI/ML through sensor-led builds, RTL design, and applied prototypes.',
-  },
-  {
-    id: 'collaborator',
-    name: 'Collaborator',
-    mark: 'C',
-    color: 'gold',
-    message: 'Interested in practical engineering, thoughtful experimentation, and collaborations that bring hardware and software together.',
-  },
-];
-
 const projects = [
   {
     n: '01',
@@ -136,11 +112,51 @@ const experience = [
     current: true,
     phase: 'Phase III · Intelligence',
   },
+];
+
+const achievements = [
   {
-    role: 'Graduate Trainee (GTE)',
-    company: 'Bajaj Engineering Skill Training · PES University, Bangalore',
-    details: 'Skill training in the field of E-Mobility.',
+    mark: '01',
+    rank: '1ST PLACE',
+    title: 'Brain Tumor Detection using CNN',
+    detail: 'VELONIX 2K25 · Er. Perumal Manimekalai College of Engineering · 2025',
   },
+  {
+    mark: '02',
+    rank: '1ST PLACE',
+    title: 'Wireless Electricity',
+    detail: 'National Level Symposium · PSV College of Engineering, Krishnagiri · 2025',
+  },
+  {
+    mark: '03',
+    rank: '2ND PLACE',
+    title: 'AI-Powered Image Processing',
+    detail: 'PRAGYA 2K24 · R.P. Sarathy Institute of Technology, Salem · 2024',
+  },
+  {
+    mark: '04',
+    rank: '1ST PLACE',
+    title: 'AquaVolt: Telemetry & Monitoring',
+    detail: 'Reviva’26 · Government College of Engineering, Bargur · 2026',
+  },
+  {
+    mark: '05',
+    rank: '2ND PLACE',
+    title: 'AquaVolt: Telemetry & Monitoring',
+    detail: 'National Level Symposium · Paavai Engineering College, Namakkal · 2026',
+  },
+  {
+    mark: '06',
+    rank: 'PARTICIPANT',
+    title: 'TN-IMPACT Hackathon',
+    detail: 'AquaVolt: Telemetry & Monitoring System · SONA College of Technology, Salem · 2026',
+  },
+];
+
+const coCurricularActivities = [
+  'Google Student Ambassador · 2026',
+  'President · Maths Club, PMC Tech',
+  'National Entrepreneurship Challenge · IIT Bombay, 2024',
 ];
 
 const skills = [
@@ -393,7 +409,6 @@ function LaboratoryBackdrop() {
 }
 
 function App() {
-  const [audience, setAudience] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -403,8 +418,6 @@ function App() {
   const treeRef = useRef(null);
   const modalCloseRef = useRef(null);
   const returnFocusRef = useRef(null);
-  const audienceIntro = audienceProfiles.find((item) => item.id === audience);
-
   useEffect(() => {
     let frame = 0;
     const updateScrollState = () => {
@@ -512,6 +525,7 @@ function App() {
           <a className={activeSection === 'skills' ? 'is-active' : ''} href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
           <a className={activeSection === 'experience' ? 'is-active' : ''} href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a className={activeSection === 'education' ? 'is-active' : ''} href="#education" onClick={() => setMenuOpen(false)}>Education</a>
+          <a className={activeSection === 'achievements' ? 'is-active' : ''} href="#achievements" onClick={() => setMenuOpen(false)}>Achievements</a>
           <a className={activeSection === 'contact' ? 'is-active' : ''} href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
       </header>
@@ -529,7 +543,7 @@ function App() {
             <p className="hero-profession">Electronics & Communication Engineering Student</p>
             <h2>Building intelligent systems.</h2>
             <p className="hero-description">
-              {audienceIntro?.message || 'Electronics & Communication Engineering student exploring Embedded Systems, IoT, VLSI, and AI/ML—building practical prototypes at the intersection of hardware and intelligence.'}
+              Electronics & Communication Engineering student exploring Embedded Systems, IoT, VLSI, and AI/ML—building practical prototypes at the intersection of hardware and intelligence.
             </p>
             <div className="hero-actions">
               <a className="action-button action-primary" href="#projects"><Icon name="play" /> View Projects</a>
@@ -561,8 +575,19 @@ function App() {
           </div>
           <div className="education-row reveal" id="education">
             <span className="section-eyebrow">EDUCATION</span>
-            <div><strong>B.E. Electronics & Communication Engineering</strong><span>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</span></div>
-            <span>2023 — 2027 · EXPECTED</span>
+            <div className="education-records">
+              <article className="education-record">
+                <strong>B.E. Electronics & Communication Engineering</strong>
+                <span>Er. Perumal Manimekalai College of Engineering · Hosur, Tamil Nadu</span>
+                <span className="education-date">2023 — 2027 · EXPECTED</span>
+              </article>
+              <article className="education-record">
+                <span className="education-kind">PROFESSIONAL TRAINING</span>
+                <strong>Graduate Trainee (GTE)</strong>
+                <span>Bajaj Engineering Skill Training · PES University, Bangalore</span>
+                <span>Field: E-Mobility</span>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -609,7 +634,9 @@ function App() {
                 <span className="detail-index">{group.mark}</span>
                 <span className="skill-emblem" aria-hidden="true">{group.mark}</span>
                 <h3>{group.title}</h3>
-                <p>{group.items.join(' · ')}</p>
+                <ul className="skill-tags" aria-label={`${group.title} skills`}>
+                  {group.items.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
               </article>
             ))}
           </div>
@@ -636,6 +663,36 @@ function App() {
           </div>
         </section>
 
+        <section className="content-section awards-section" id="achievements">
+          <div className="section-intro reveal">
+            <p className="section-eyebrow">RECOGNITION & STUDENT LEADERSHIP</p>
+            <h2>Achievements</h2>
+          </div>
+          <div className="awards-list">
+            {achievements.map((item, index) => (
+              <article className="award-row reveal" key={item.mark} style={{ '--reveal-delay': `${index * 55}ms` }}>
+                <span className="milestone-marker">{item.mark}</span>
+                <div className="award-copy">
+                  <div className="award-title-line">
+                    <h3>{item.title}</h3>
+                    <span className="achievement-stamp">{item.rank}</span>
+                  </div>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="beyond-strip reveal">
+            <div className="activities-heading">
+              <p className="section-eyebrow">CO-CURRICULAR ACTIVITIES</p>
+              <h3>Beyond the classroom</h3>
+            </div>
+            <div className="activity-list">
+              {coCurricularActivities.map((activity) => <span key={activity}>{activity}</span>)}
+            </div>
+          </div>
+        </section>
+
         <section className="contact-section content-section" id="contact">
           <div className="contact-main reveal">
             <p className="section-eyebrow">CONTACT</p>
@@ -658,7 +715,6 @@ function App() {
         <a href="#home">Back to top ↑</a>
       </footer>
 
-      {!audience && <AudiencePicker onSelect={setAudience} />}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
@@ -677,33 +733,6 @@ function CarouselHeader({ title, subtitle, id, onScroll }) {
       <div className="carousel-controls">
         <button type="button" aria-label={`Scroll ${title} left`} onClick={() => onScroll(id, -1)}><Icon name="left" /></button>
         <button type="button" aria-label={`Scroll ${title} right`} onClick={() => onScroll(id, 1)}><Icon name="right" /></button>
-      </div>
-    </div>
-  );
-}
-
-function AudiencePicker({ onSelect }) {
-  const firstProfileRef = useRef(null);
-
-  useEffect(() => {
-    firstProfileRef.current?.focus();
-  }, []);
-
-  return (
-    <div className="audience-screen" role="dialog" aria-modal="true" aria-labelledby="audience-title">
-      <div className="audience-panel">
-        <p className="audience-overline">BHUVANESH S · PORTFOLIO</p>
-        <h1 id="audience-title">Choose your perspective</h1>
-        <p className="audience-description">Select a tailored introduction to my work.</p>
-        <div className="audience-options">
-          {audienceProfiles.map((item, index) => (
-            <button type="button" key={item.id} ref={index === 0 ? firstProfileRef : null} onClick={() => onSelect(item.id)}>
-              <span className={`audience-avatar avatar-${item.color}`}>{item.mark}</span>
-              <span>{item.name}</span>
-            </button>
-          ))}
-        </div>
-        <span className="audience-footnote">ELECTRONICS & COMMUNICATION ENGINEERING · CLASS OF 2027</span>
       </div>
     </div>
   );

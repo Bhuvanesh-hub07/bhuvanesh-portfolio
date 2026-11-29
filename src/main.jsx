@@ -6,7 +6,6 @@ const profile = {
   name: 'Bhuvanesh S',
   email: 'bbhuvanesh680@gmail.com',
   phone: '+919585678034',
-  phoneDisplay: '9585678034',
   location: 'Hosur, Tamil Nadu, India',
   github: 'https://github.com/Bhuvanesh-hub07',
   linkedin: 'https://www.linkedin.com/in/bhuvanesh-s-5b6689296',
@@ -646,12 +645,12 @@ function App() {
             <p className="section-eyebrow">CONTACT</p>
             <h2>Ready to build something extraordinary?</h2>
             <p>Open to internships, entry-level opportunities, project collaborations, and conversations about embedded systems and AI.</p>
-            <a className="contact-email" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>{profile.email}<Icon name="arrow" /></a>
+            <a className="contact-email" href={`mailto:${profile.email}`} aria-label="Send email">Mail<Icon name="arrow" /></a>
           </div>
           <div className="contact-links reveal">
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" /></a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a>
-            <a href={`tel:${profile.phone}`} aria-label={`Call ${profile.phoneDisplay}`}>{profile.phoneDisplay}</a>
+            <a href={`tel:${profile.phone}`} aria-label="Call phone">Phone</a>
             <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Bhuvanesh-S-Resume.pdf"><Icon name="download" /> Download Resume</a>
           </div>
         </section>
